@@ -1,0 +1,368 @@
+\documentclass[aps,pra,onecolumn,notitlepage,12pt,tightenlines,nobibnotes,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\rket}[1]{|#1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\begin{document}
+
+\title{Full separability of qubit hyperplane projectors and the sharp three-qubit purity threshold}
+% Author information left blank.
+\begin{abstract}
+Every three-qubit state of purity at most $1/7$ is absolutely fully separable, and this threshold is optimal. In particular, for every rank-seven orthogonal projector $P$ on three qubits, $P/7$ remains fully separable under every global unitary. We prove that the Frobenius norm of a three-qubit block-positive operator never exceeds its trace. The proof uses a separate translated chord of the Bloch ball for each of two singular directions. For four qubits the sharp purity threshold is $11/168$, below the hyperplane purity $1/15$. We construct a normalized hyperplane projector that is separable across every bipartition but is not fully separable. The construction extends to all larger registers and to full-rank states with the same spectrum as fully separable states. Thus for $n\ge2$, all normalized hyperplane projectors on $n$ qubits are fully separable if and only if $n=2$ or $3$.
+\end{abstract}
+\maketitle
+\section{A fixed spectrum and a purity ball}
+
+Let $\mathcal H=(\mathbb C^2)^{\otimes3}$. Removing the line spanned by a unit vector $\psi$ from $\mathcal H$ leaves the normalized projector
+\begin{equation}\label{eq:orbit}
+ R_\psi=(I_8-|\psi\rangle\langle\psi|)/7 .
+\end{equation}
+Can $R_\psi$ always be written as a convex combination of projectors onto $u\otimes v\otimes w$ with unit factors? Song and Chen posed this question in Secs.~VI and VII of the published version of Ref.~\cite{SC25}. Zhao obtained partial results for the equivalent three-factor decomposition in Eq.~(130) of Ref.~\cite{Z26}. Since $U R_\psi U^\dagger=R_{U\psi}$, a positive answer gives absolute full separability, i.e., full separability after every global unitary.
+
+All the $R_\psi$ have purity $1/7$. At this purity the bipartite criterion of Gurvits and Barnum (Corollary~3 of Ref.~\cite{GB02}) guarantees separability across each cut. The three decompositions may differ. Full separability requires a single decomposition into products of all three qubits.
+
+How large a ball around $I_8/8$ consists entirely of fully separable states? Following the work of Gurvits and Barnum~\cite{GB03,GB05}, Hildebrand obtained a lower bound of $1/\sqrt{68}$ and an upper bound of $1/\sqrt{56}$ on the Hilbert--Schmidt radius in the trace-one hyperplane (Theorem~3.17 of Ref.~\cite{H06} and Corollaries~3.8 and 3.9 of Ref.~\cite{H07}, with preprint numbering). To convert the squared radii $4/5$ and $16/19$ about $I_8$ in Proposition~7 of Ref.~\cite{GB05} and Theorem~3.17 of Ref.~\cite{H06} to trace-one radii $1/\sqrt{72}$ and $1/\sqrt{68}$, use $\min_{\lambda>0}\|\lambda\rho-I_8\|_F^2=8-1/\operatorname{Tr}(\rho^2)$.
+
+Since $\|\rho-I_8/8\|_F^2=\operatorname{Tr}(\rho^2)-1/8$, every $R_\psi$ lies on the sphere of radius $1/\sqrt{56}$. We prove that the entire closed ball of this radius consists of fully separable states.
+
+\begin{theorem}\label{thm:main}
+Every trace-one Hermitian matrix on $\mathcal H$ with $\operatorname{Tr}(\rho^2)\le1/7$ is an absolutely fully separable state. The singular matrices in this set are precisely the $R_\psi$. The largest closed Hilbert--Schmidt ball of fully separable states centered at $I_8/8$ has radius $1/\sqrt{56}$. No larger purity threshold works even for positive definite states.
+\end{theorem}
+
+The ball extends beyond mixtures of $R_\psi$, all of which obey $\rho\le I_8/7$. The full-rank spectrum $(1/4,3/28,\ldots,3/28)$ violates this bound at purity $1/7$.
+
+For $n\ge2$, put $D=2^n$ and define $R_{n,\psi}=(I_D-|\psi\rangle\langle\psi|)/(D-1)$ for unit $\psi$. Each of these states has purity $1/(D-1)$, so it is separable across every bipartition~\cite{GB02}. We can now ask where the guarantee of a common product decomposition ends.
+
+\begin{theorem}\label{thm:cutoff}
+For $n\ge2$, the following properties are equivalent.
+\begin{enumerate}
+\item Every $R_{n,\psi}$ is fully separable.
+\item Every $n$-qubit state of purity at most $1/(D-1)$ is fully separable.
+\item $n\le3$.
+\end{enumerate}
+\end{theorem}
+For $n\ge4$ some hyperplanes still work. Removing a computational basis vector leaves a diagonal mixture of products. A counterexample must distinguish states of the very same spectrum. We give one in Sec.~\ref{sec:cutoff}.
+
+\section{What the witness must control}
+Until Sec.~\ref{sec:cutoff}, take $m=3$ and $d=8$. Write $r_3$ for the radius in Theorem~\ref{thm:main} and $p_3$ for the largest purity guaranteeing full separability among density matrices.
+
+Call a Hermitian $W$ block positive if $\langle\phi|W|\phi\rangle\ge0$ for all $\phi=u_1\otimes\cdots\otimes u_m$, with $u_j\in\mathbb C^2$. Such a $W$ may have negative eigenvalues. Its trace is nonnegative by summing over any orthonormal product basis. If the trace vanishes, every product expectation vanishes since each unit product extends to such a basis. Local rank-one projectors span the Hermitian matrices over the reals, so their products separate operators and $W=0$.
+
+We may therefore normalize nonzero $W$ to trace $d$. This section of the block-positive cone is compact. It is closed, and every unit product expectation lies in $[0,d]$, which bounds all coordinates by the spanning property. Define
+\begin{equation}\label{eq:energy}
+E_m(W)=\frac{\operatorname{Tr}(W^2)}{d}-1,\qquad
+C_m=\max_W E_m(W)
+\end{equation}
+on this section. A trace-one Hermitian $\rho$ is fully separable exactly when $\operatorname{Tr}(W\rho)\ge0$ for all such $W$. Indeed, a point outside the compact convex hull of pure product projectors can be strictly separated from it. Subtracting the minimum of the separating functional on the hull times the identity gives a block-positive operator with negative expectation at the point.
+
+Writing $\rho=I_d/d+\Delta$ gives
+\[
+\operatorname{Tr}(W\rho)=1+\operatorname{Tr}[(W-I_d)\Delta],
+\qquad
+\|W-I_d\|_F^2=d E_m(W).
+\]
+At fixed $\|\Delta\|_F$, the minimum expectation is $1-\|W-I_d\|_F\|\Delta\|_F$. For $W\ne I_d$ it is attained by taking $\Delta$ antiparallel to the traceless matrix $W-I_d$. Since $d$ times any pure projector gives $C_m\ge d-1$, it follows that
+\begin{equation}\label{eq:radius}
+r_m=(dC_m)^{-1/2},\qquad
+p_m\ge 1/d+r_m^2,
+\end{equation}
+where we used $\operatorname{Tr}(\rho^2)=1/d+\|\Delta\|_F^2$.
+
+For the fixed spectrum alone, the witness test asks for
+$\langle\psi|W|\psi\rangle\le\operatorname{Tr} W$ for every $\psi$. Equivalently, it asks for $\lambda_{\max}(W)\le\operatorname{Tr} W$. Replacing $\lambda_{\max}$ by the Frobenius norm controls every traceless direction in Eq.~\eqref{eq:radius}. We now prove this stronger estimate.
+
+\section{The three-qubit inequality}
+
+\begin{theorem}\label{thm:three}
+Every block-positive Hermitian operator on $(\mathbb C^2)^{\otimes 3}$ satisfies
+\begin{equation}\label{eq:trace}
+\|W\|_F\le\operatorname{Tr}W.
+\end{equation}
+Equality holds for every positive multiple of a rank-one projector. In particular, $C_3=7$.
+\end{theorem}
+
+\subsection{Pauli coordinates}
+
+Write $\sigma_0=I_2$ and let $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices. The $m$-fold products $S_\alpha=\bigotimes_{j=1}^m\sigma_{\alpha_j}$ are orthogonal with squared Frobenius norm $d$. For Hermitian $W$ of trace $d$, the expansion coefficients $\operatorname{Tr}(WS_\alpha)/d$ are real, the identity coefficient is one, and $E_m$ is the sum of squares of the remaining coefficients. Every trace-one Hermitian qubit operator is $(I_2+x\cdot\sigma)/2$ with $x\in\mathbb R^3$. Since $(x\cdot\sigma)^2=\|x\|^2 I_2$, this is a projector exactly when $x\in S^2$. Thus for $m=3$ and $\operatorname{Tr}W=8$ the product expectations have the form
+\begin{equation}\label{eq:form}
+\begin{aligned}
+f(x,y,z)={}&1+v\cdot z+(a+Yz)\cdot x\\
+&+(b+Zz)\cdot y+x^\top[X+P(z)]y\ge0
+\end{aligned}
+\end{equation}
+for all $x,y,z\in S^2$. Here $a,b,v$ are real three-vectors, $X,Y,Z$ are real $3\times3$ matrices, and $P$ is linear from $\mathbb R^3$ to such matrices. Set
+\[
+s=\|v\|,\qquad g=(a,b,X),\qquad Dz=(Yz,Zz,P(z)).
+\]
+We use Euclidean direct sums with Frobenius norms on matrices. Averaging over independent sign changes of $x,y$ gives $1+v\cdot z\ge0$, so $s\le1$. In any orthonormal basis $(z_i)_{i=1}^3$,
+\begin{equation}\label{eq:sum}
+E_3(W)=s^2+\|g\|^2+\sum_{i=1}^3\|Dz_i\|^2.
+\end{equation}
+
+Proposition~3.10 of Ref.~\cite{H06} bounds $s^2+\|X\|_F^2+\sum_i\|P(z_i)\|_F^2$ by seven. The missing terms in Eq.~\eqref{eq:sum} are the squared norms of $a,b,Y,Z$. We first retain the contributions of $Y$ and $Z$ when estimating the difference of two conditional forms.
+
+\subsection{A pair of conditional forms}
+
+\begin{lemma}\label{lem:pair}
+Suppose for both signs $\eta=\pm1$ and all $x,y\in S^2$ that
+\[
+\begin{aligned}
+F_\eta(x,y)={}&p+\eta r+(a+\eta q)\cdot x\\
+&+(b+\eta h)\cdot y+x^\top(X+\eta Q)y\ge0,
+\end{aligned}
+\]
+with real data of the indicated dimensions. If $Q$ is singular, then
+\begin{equation}\label{eq:pair}
+\|Q\|_F^2+\|q\|^2+\|h\|^2\le2p^2+r^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $y\in S^2$. Minimizing $F_\eta(x,\epsilon y)$ over $x$ gives
+\[
+\|a+\eta q+\epsilon Xy+\eta\epsilon Qy\|
+\le p+\eta r+\epsilon(b+\eta h)\cdot y.
+\]
+The right side is nonnegative. Squaring and averaging over the independent signs $\eta,\epsilon$ gives
+\begin{equation}\label{eq:large}
+\begin{aligned}
+&\|a\|^2+\|q\|^2+\|Xy\|^2+\|Qy\|^2\\
+&\hspace{1em}\le p^2+r^2+(b\cdot y)^2+(h\cdot y)^2.
+\end{aligned}
+\end{equation}
+A complementary estimate comes from averaging before squaring. The mean of $F_+(x,y)$ and $F_-(-x,y)$ is $p+b\cdot y+x\cdot(q+Qy)\ge0$. Minimize over $x$, square, and average over $y$ and $-y$ to obtain
+\begin{equation}\label{eq:small}
+\|q\|^2+\|Qy\|^2\le p^2+(b\cdot y)^2.
+\end{equation}
+
+Choose a unit vector $y_0\in\ker Q$. Its orthogonal plane contains a unit vector $y_1$ perpendicular to $h$. Complete the basis with $y_2$. Use Eq.~\eqref{eq:large} at $y_1$ and Eq.~\eqref{eq:small} at $y_2$. Since $Qy_0=0$, adding and dropping $\|Xy_1\|^2$ gives
+\[
+\|Q\|_F^2+2\|q\|^2+\|a\|^2\le 2p^2+r^2+\|b\|^2.
+\]
+Interchanging $x,y$ transposes $X,Q$ and interchanges $a,b$ and $q,h$. The same argument using $\ker Q^\top$ yields
+\[
+\|Q\|_F^2+2\|h\|^2+\|b\|^2\le 2p^2+r^2+\|a\|^2.
+\]
+Averaging proves the lemma, including $Q=0$. This argument never divides by either conditional constant $p\pm r$.
+\end{proof}
+
+\subsection{Choosing the chord separately for each direction}
+
+Fix $z\in S^2$ with $\det P(z)=0$ and write $r=v\cdot z$, $v_\perp=v-rz$. Applied at the ends $\pm z$ of a diameter, Lemma~\ref{lem:pair} gives $\|Dz\|^2\le2+r^2$. This bound is independent of $v_\perp$, although $\|v_\perp\|^2$ contributes to $s^2$ in Eq.~\eqref{eq:sum}. We can use this component by moving the midpoint of the chord. The common coefficients $a,b,X$ in the lemma drop out of its bound, so we are free to choose the midpoint separately for each direction.
+
+For $t\perp z$ with $\|t\|<1$, put $\lambda=\sqrt{1-\|t\|^2}$. The endpoints $t\pm\lambda z$ give forms in Eq.~\eqref{eq:form} with constants $1+v\cdot t\pm\lambda r$ and remaining coefficients $g+Dt\pm\lambda Dz$. Their matrix half-difference $\lambda P(z)$ is singular. Lemma~\ref{lem:pair} gives
+\begin{equation}\label{eq:chord}
+\lambda^2\|Dz\|^2\le2(1+v\cdot t)^2+\lambda^2 r^2.
+\end{equation}
+To find the best midpoint, consider the unit vectors $(t,\lambda)$ and $(-v_\perp,\sqrt{1-\|v_\perp\|^2})$. Their inner product is at most one, so $1+v\cdot t\ge\lambda\sqrt{1-\|v_\perp\|^2}$. For $\|v_\perp\|<1$, equality holds at $t=-v_\perp$. Then $1+v\cdot t=\lambda^2=1-s^2+r^2>0$, yielding
+\begin{equation}\label{eq:slope}
+\|Dz\|^2\le 2-2s^2+3(v\cdot z)^2.
+\end{equation}
+If $\|v_\perp\|=1$, then $s=1$ and $r=0$. Taking $t=-\alpha v_\perp$ for $0<\alpha<1$ gives $\|Dz\|^2\le 2(1-\alpha)/(1+\alpha)$. Letting $\alpha\uparrow1$ proves Eq.~\eqref{eq:slope} also in this case.
+
+\subsection{Summing three directions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+As in Lemma~3.6 of Ref.~\cite{H06}, the continuous odd function $z\mapsto\det P(z)$ has a zero on every great circle. Choose a zero $z_1$ and a second zero $z_2$ on the circle orthogonal to $z_1$, even if the determinant vanishes identically there. Complete the orthonormal basis with $z_3$. Write $\nu_i=v\cdot z_i$, so $\sum_i\nu_i^2=s^2$.
+
+For the remaining direction we need a two-qubit estimate. If $p+u\cdot x+w\cdot y+x^\top My\ge0$ for all unit $x,y$, then $\|w+M^\top x\|\le p+u\cdot x$. Squaring, averaging over opposite signs on each coordinate axis, and summing the axes gives
+\[
+3\|w\|^2+\|M\|_F^2\le3p^2+\|u\|^2.
+\]
+Average with the exchanged inequality to obtain $\|u\|^2+\|w\|^2+\|M\|_F^2\le3p^2$. Applying this at $\pm z_3$ and averaging gives
+\[
+\|g\|^2+\|Dz_3\|^2\le3+3\nu_3^2.
+\]
+With diameters in the first two directions, the upper bound in Eq.~\eqref{eq:sum} would be
+\[
+s^2+(2+\nu_1^2)+(2+\nu_2^2)+3+3\nu_3^2=7+2(s^2+\nu_3^2).
+\]
+For $i=1,2$, choose the midpoint $t_i=-v+\nu_i z_i$, taking the limit for a degenerate chord. By Eq.~\eqref{eq:slope} this lowers the bound on $\|Dz_i\|^2$ by $2(s^2-\nu_i^2)$. The two reductions cancel the entire excess,
+\[
+E_3(W)\le 7+2(s^2+\nu_3^2)-2\sum_{i=1}^2(s^2-\nu_i^2)=7.
+\]
+Thus $\operatorname{Tr}(W^2)\le64$ at trace eight. Rescaling proves Eq.~\eqref{eq:trace}, and idempotence gives equality for rank-one projectors.
+\end{proof}
+
+\section{The rank-seven orbit and optimality}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the original question there is a direct test. Theorem~\ref{thm:three} gives
+\[
+ 7\operatorname{Tr}(WR_\psi)=\operatorname{Tr}W-\langle\psi|W|\psi\rangle
+ \ge\operatorname{Tr}W-\|W\|_F\ge0 .
+\]
+For the full ball, Eq.~\eqref{eq:radius} and $C_3=7$ give $r_3=1/\sqrt{56}$ and $p_3\ge1/7$. Unitary conjugation preserves purity, proving the absolute assertion.
+
+The fixed spectrum has a precise geometric role. For every unit vector $\psi$ and every trace-one Hermitian $\rho$, expansion of the square gives
+\begin{equation}\label{eq:contact}
+ \|\rho-R_\psi\|_F^2=\operatorname{Tr}(\rho^2)-\tfrac17+
+ \tfrac27\langle\psi|\rho|\psi\rangle .
+\end{equation}
+If $\rho$ is singular, choose $\psi$ in its kernel. Inside the ball the right side is then nonpositive, forcing $\rho=R_\psi$. Conversely $R_\psi\psi=0$ and $\operatorname{Tr}(R_\psi^2)=1/7$. Thus all contacts of the ball with the boundary of the state space form one unitary orbit.
+
+To see the obstruction among physical states, consider
+\[
+B=(|\Phi^+\rangle\langle\Phi^+|\otimes |0\rangle\langle0|)^{\Gamma_1},
+\qquad
+|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2,
+\]
+where $\Gamma_1$ transposes the first qubit in the computational basis. On product expectations it conjugates the first vector, so $B$ is block positive. Its first two factors together give half the swap operator. Hence $\operatorname{Tr}B=\operatorname{Tr}(B^2)=1$ and its largest eigenvalue is $1/2$. For $1<t<2$ the states
+\[
+\rho_t=\frac{I_8-tB}{8-t}>0,\qquad
+\operatorname{Tr}(B\rho_t)=\frac{1-t}{8-t}<0
+\]
+fail full separability. Their purity exceeds $1/7$ by $(t-1)(6t+8)/[7(8-t)^2]$, which tends to zero as $t\downarrow1$. This proves sharpness. Related sequences approaching the bipartite separability boundary were studied in Ref.~\cite{BR04}.
+
+\end{proof}
+
+At fixed purity $P$, how much white noise can full separability require? Let $Q_3(P)$ be the maximum, over three-qubit states $\rho$ of that purity, of the least $q\in[0,1]$ making $(1-q)\rho+qI_8/8$ fully separable. The corresponding noise-to-signal ratio is the random robustness $q/(1-q)$~\cite{VT}. The same witness $B$ gives the sharp value (Supplemental Material, Sec.~S1)
+\[
+ Q_3(P)=
+ \begin{cases}
+ 0,&1/8\le P\le1/7,\\[2pt]
+ 1-1/\sqrt{56P-7},&1/7<P\le2/9.
+ \end{cases}
+\]
+
+\section{Where the hyperplane property fails}\label{sec:cutoff}
+Theorem~\ref{thm:main} proves the three-qubit case of Theorem~\ref{thm:cutoff}. For $n=2$ the bipartite result~\cite{GB02} suffices, and property 2 implies property 1 by the purity computation. It remains to disprove property 1 for every $n\ge4$.
+
+For four qubits the purity guarantee already ends below the hyperplane purity. In the notation of Sec.~II,
+\[
+ p_4=\frac{11}{168},\qquad r_4=\frac1{\sqrt{336}},\qquad
+ \frac1{15}-p_4=\frac1{840}.
+\]
+Section~S2 of the Supplemental Material proves inclusion in all directions up to Hildebrand's upper bound~\cite{H07} and gives positive definite counterexamples approaching it. These states do not have the required rank-fifteen spectrum. We now answer the four-party question in Sec.~6 of Ref.~\cite{Z26} with an explicit hyperplane.
+
+Write $\ket S$ for the computational vector with ones exactly at sites $S\subseteq\{1,2,3,4\}$, so that $\ket{12}=\ket{1100}$. Set
+\[
+ w=\ket{12}+2(\ket{13}+\ket{14}+\ket{23}+\ket{24}+\ket{34}),\quad
+ \psi=w/\sqrt{21},\qquad K=I_{16}-ww^\dagger/21 .
+\]
+\begin{lemma}Neither $K$ nor $K/15$ is fully separable.\end{lemma}
+
+\begin{proof}
+Suppose $K=\sum_\nu v_\nu v_\nu^\dagger$ for complex product vectors $v_\nu$, absorbing the weights into the vectors. This finite-sum definition agrees with the closed convex hull definition after normalization by compactness of the pure product projectors and Carathéodory's theorem. Since $w^\dagger K w=0$, every summand satisfies $w^\dagger v_\nu=0$.
+
+For each such $v$, let $q,a_i,b_{ij},f$ denote the amplitudes on the vacuum, the singletons, the pairs and the all-ones string. The product structure gives
+\[
+ a_i a_j=q b_{ij}\ (i\ne j),\qquad b_{12}b_{34}=b_{13}b_{24}=b_{14}b_{23}=qf .
+\]
+Write $a=(a_i)$, $s=\sum_i a_i$ and $M=I_4+(E_{12}+E_{21})/2$, with $E_{ij}$ the matrix units. Then
+\[
+ s^2-a^\top M a=q\,w^\dagger v=0,\qquad
+ L(v)=a^\dagger M a-|s|^2\ge0 .
+\]
+Indeed, choose $\theta$ so that $e^{-i\theta}s$ is real, and write $e^{-i\theta}a=x+iy$ with $x,y$ real. Taking real parts gives $L(v)=2y^\top M y\ge\|y\|^2$ since $M$ has least eigenvalue $1/2$. This also works for $s=0$. The one-excitation block of $K$ is $I_4$, so $\sum_\nu L(v_\nu)=\tr M-4=0$. Consequently $y=0$ in each term.
+
+If $q\ne0$, we have $b_{ij}=e^{2i\theta}x_ix_j/q$. If $q=0$, at least one amplitude in each complementary pair vanishes. In either case $b_{12}\overline{b_{34}}=b_{24}\overline{b_{13}}$. Summing contradicts
+\[
+ \boxed{\quad K_{12,34}=-2/21\ne -4/21=K_{24,13}.\quad}\qedhere
+\]
+\end{proof}
+
+For $n=4+k$ put $\phi=\psi\otimes\ket{0}^{\otimes k}$. If $R_{n,\phi}$ were fully separable, taking the matrix element on each of the last $k$ sites in $\ket{0}$ would leave a sum of positive product terms on four qubits. The result is $K/(D-1)$, contradicting the lemma. This proves Theorem~\ref{thm:cutoff}.
+
+\subsection{Varying one two-excitation amplitude}
+Set $u_t=\sum_{i<j}c_{ij}\ket{ij}$ with $c_{12}=t$ and the other five coefficients equal to one. For $0<t<4$,
+\[
+ I_{16}-\frac{u_tu_t^\dagger}{t^2+5}\ \text{is fully separable}
+ \quad\Longleftrightarrow\quad t=1 .
+\]
+At $t=1/2$ we recover $K$ since $u_{1/2}=w/2$. Only the symmetric Dicke vector at $t=1$ gives a fully separable complement in this interval. Section~S3 of the Supplemental Material proves both directions through a criterion for general positive coefficients under an inertia hypothesis.
+
+\subsection{The same distinction at full rank}
+The zero eigenvalue can be made positive. Define
+\begin{equation}\label{eq:soft}
+ T_\epsilon(u)=\frac{I_D-(1-\epsilon)|u\rangle\langle u|}{D-1+\epsilon}.
+\end{equation}
+For $0<\epsilon\le 10^{-8}$ and $n\ge4$, $T_\epsilon(\phi)$ is not fully separable, whereas $T_\epsilon(\ket{0}^{\otimes n})$ is diagonal in a product basis. The two positive definite states have the same eigenvalues and
+\[
+ \operatorname{Tr}(T_\epsilon^2)=\frac{D-1+\epsilon^2}{(D-1+\epsilon)^2}
+ < \frac1{D-1}.
+\]
+Thus every bipartition is separable for both states. For the first state, the local projection above gives a positive multiple of $(1-\epsilon)K+\epsilon I_{16}$. The witness in Appendix~\ref{app:w} has pairing
+\[
+ -(1-\epsilon)\frac{53}{2100}+\epsilon\frac{84000003}{40}<0
+\]
+throughout the stated interval. This certifies a sufficient interval uniform in $n$. We do not claim its endpoint is optimal.
+
+\section*{Conclusion}
+For three qubits the sharp purity threshold $1/7$ coincides with the purity of every normalized hyperplane projector. For four qubits, the inequality $11/168<1/15$ alone does not decide whether all states with the hyperplane spectrum are fully separable. The counterexample $K/15$ settles this question. It admits a separable decomposition across each bipartition, yet no decomposition into fourfold products exists.
+
+\section*{Proof files}
+The accompanying Lean 4 project~\cite{Lean} contains the norm bound (\texttt{Q.frobenius3}), the absolute statement (\texttt{Q.ball3}, \texttt{Q.song\_chen}), the optimal thresholds (\texttt{Q.exact3}, \texttt{Q.radius3}), and the strict convex-hull inclusion (\texttt{Q.orbit7\_strict}). The additional file \texttt{Contact7.lean} proves Eq.~\eqref{eq:contact} and the singular-set identity (\texttt{Q.orbit7\_is\_singular\_ball}).
+
+\begingroup\raggedright
+The two proof libraries are linked in \texttt{Cutoff.lean}. The declaration \texttt{OrbitThreshold.cutoff} proves the universal hyperplane criterion for $n\ge2$ in the convex-hull convention. The lemma \texttt{OrbitThreshold.robust} proves the failure of full separability in Eq.~\eqref{eq:soft} for the padded example. Here $\epsilon$ is the ratio of the smallest eigenvalue to the largest.\par\endgroup
+
+\section*{AI use disclosure}
+OpenAI ChatGPT and Codex assisted with mathematical derivations, literature searches, Lean proofs, verification scripts, writing and translation.
+
+\appendix
+\section{A rational block-positive witness}\label{app:w}
+Use the notation of Sec.~\ref{sec:cutoff}. For an arbitrary vector $v$ set $r=w^\dagger v$, $B=(\sum_{i<j}|b_{ij}|^2)^{1/2}$ and
+\[
+ d(v)=\re(b_{12}\overline{b_{34}}-b_{24}\overline{b_{13}}).
+\]
+Define a real symmetric matrix $W$ by the Hermitian form
+\[
+ \boxed{v^\dagger Wv=100000|r|^2+100L(v)-d(v)
+        +\frac{|q|^2}{40}+\frac{B^2}{200}+\frac{|f|^2}{50}.}
+\]
+\begin{lemma}The operator $W$ is nonnegative on every complex product vector and satisfies $\tr(WK)=-53/2100$. In particular $\lambda_{\max}(W)>\tr W$.
+
+\end{lemma}
+\begin{proof}
+Take an arbitrary product vector, now allowing $r\ne0$. With the same choice of phase as above, take real parts in $e^{-2i\theta}(s^2-a^\top M a)=e^{-2i\theta}qr$ to obtain
+\[
+ F=L(v)+|qr|\ge 2y^\top M y\ge \|y\|^2 .
+\]
+The complementary products imply $|d|\le 2|qf|$. For $q\ne0$, we also have
+\[
+\begin{aligned}
+ |q|^2 |d|&=2|\im(a_1\overline a_4)\im(a_2\overline a_3)|\\
+ &\le \sqrt{(|a_1|^2+|a_4|^2)(|a_2|^2+|a_3|^2)}\,\|y\|^2
+ \le |q| B F .
+\end{aligned}
+\]
+Apply Cauchy--Schwarz to $y_i x_j-x_i y_j$ for each pair. Then use $2\|(y_1,y_4)\|\|(y_2,y_3)\|\le\|y\|^2$. For the last bound, expand the radicand as the sum of four terms $|q b_{ij}|^2$.
+
+When $|q|>B/100$, this gives $|d|\le100F$. Otherwise
+$|d|\le B|f|/50\le B^2/200+|f|^2/50$. Combining both estimates and using
+$100|qr|\le |q|^2/40+100000|r|^2$ proves block positivity. In the pairing with $K$, both the $|r|^2$ and $L$ terms vanish, and the two-excitation block has trace $5$. Therefore
+\[
+ \tr(WK)=\frac1{40}+\frac5{200}+\frac1{50}-\frac2{21}
+ =-\frac{53}{2100},\qquad \tr W=\frac{84000003}{40}.
+\]
+Finally $\ip{\psi|W|\psi}=\tr W-\tr(WK)>\tr W$.
+\end{proof}
+
+\makeatletter
+\let\auto@bib@innerbib\@empty
+\makeatother
+\begin{thebibliography}{10}
+\bibitem{SC25} Z. Song and L. Chen, Extreme points of sets of absolutely separable and positive partial transpose states, Phys. Rev. A \textbf{112}, 022409 (2025), doi:10.1103/7pnp-qgrq.
+\bibitem{Z26} M. Y. Zhao, A conjecture on the absolute separability of eight by eight positive semi-definite matrices, Trans. Comput. Sci. Intell. Syst. Res. \textbf{13}, 9 (2026), doi:10.62051/tdrp2f37.
+\bibitem{GB02} L. Gurvits and H. Barnum, Largest separable balls around the maximally mixed bipartite quantum state, Phys. Rev. A \textbf{66}, 062311 (2002), arXiv:quant-ph/0204159.
+\bibitem{GB03} L. Gurvits and H. Barnum, Separable balls around the maximally mixed multipartite quantum states, Phys. Rev. A \textbf{68}, 042312 (2003).
+\bibitem{GB05} L. Gurvits and H. Barnum, Better bound on the exponent of the radius of the multipartite separable ball, Phys. Rev. A \textbf{72}, 032322 (2005), arXiv:quant-ph/0409095.
+\bibitem{H06} R. Hildebrand, Separable balls around the maximally mixed state for a 3-qubit system, arXiv:quant-ph/0601201 (2006).
+\bibitem{H07} R. Hildebrand, Entangled states close to the maximally mixed state, Phys. Rev. A \textbf{75}, 062330 (2007), arXiv:quant-ph/0702040.
+\bibitem{BR04} S. Bandyopadhyay and V. Roychowdhury, Maximally disordered distillable quantum states, Phys. Rev. A \textbf{69}, 040302(R) (2004).
+\bibitem{VT} G. Vidal and R. Tarrach, Robustness of entanglement, Phys. Rev. A \textbf{59}, 141 (1999).
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \textit{Automated Deduction---CADE 28}, edited by A. Platzer and G. Sutcliffe, Lecture Notes in Computer Science Vol.~12699 (Springer, Cham, 2021), pp.~625--635.
+\end{thebibliography}
+\end{document}

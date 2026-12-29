@@ -1,0 +1,179 @@
+\documentclass[aps,pra,onecolumn,notitlepage,12pt,tightenlines,nobibnotes,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{amsthm}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{\setCJKsansfont{FandolHei-Regular.otf}}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\rket}[1]{|#1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\begin{document}
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\title{《量子比特超平面投影的全可分性与三比特最优纯度阈值》补充材料}
+% Author information left blank.
+\maketitle
+\section*{S1. 三比特固定纯度下的白噪声比例}
+
+设 $\rho$ 为三比特密度矩阵，记 $\rho(q)=(1-q)\rho+qI_8/8$。用 $q_*(\rho)$ 表示使 $\rho(q)$ 全可分的最小 $q\in[0,1]$。全可分态集是闭集且包含 $I_8/8$，故最小值存在。相应的噪声与信号之比 $q_*/(1-q_*)$ 即随机鲁棒性~\cite{VT}。下文均用噪声在混合态中所占的比例 $q_*$。
+
+在纯度 $P=\tr(\rho^2)$ 下，令 $x=\sqrt{56P-7}$。我们将证明
+\begin{equation}\label{eq:noise}
+ Q_3(P)=\max_{\rho:\,\tr(\rho^2)=P}q_*(\rho)
+ =\begin{cases}
+ 0,&1/8\le P\le1/7,\\[2pt]
+ 1-1/x,&1/7<P\le2/9 .
+ \end{cases}
+\end{equation}
+由到最大混合态的距离公式，
+\[
+ \sqrt{56}\,\|\rho(q)-I_8/8\|_F=(1-q)x .
+\]
+根据正文定理 1，$(1-q)x\le1$ 即可保证全可分。因此 $x\le1$ 时 $q_*=0$，$x>1$ 时 $q_*\le1-1/x$。
+
+对任意 $0\le x\le7/3$，用正文第 IV 节的见证在同一条射线上构造态
+\[
+ B=\tfrac12 F_{12}\otimes |0\rangle\langle0|,\qquad
+ u=\frac{8x}{7+x},\qquad
+ \rho_u=\frac{I_8-uB}{8-u},
+\]
+其中 $F_{12}$ 交换前两个比特。因 $\lambda_{\max}(B)=1/2$ 且 $0\le u\le2$，$\rho_u$ 在包括 $u=2$ 的整个区间上均半正定。由 $\tr B=\tr(B^2)=1$ 得
+\[
+ \rho_u=\frac{I_8+(x/7)(I_8-8B)}{8},\qquad
+ \tr(\rho_u^2)=\frac18+\frac{x^2}{56}=P,\qquad
+ \tr[B\rho_u(q)]=\frac{1-(1-q)x}{8}.
+\]
+在这条射线上，全可分输出必须在块正算符 $B$ 上有非负期望，故 $(1-q)x\le1$ 也是必要条件。式~\eqref{eq:noise} 得证，其中 $Q_3(1/7)=0$，$Q_3(2/9)=4/7$。对 $P>2/9$ 仍有球给出的上界，此处不主张取等。若要求输出绝对全可分，由球的幺正不变性可知，在所述区间内相同的最坏情形比例依然充分且必要。
+
+\section*{S2. 四比特全可分球与物理态中的最优性}
+对于四比特，我们将证明
+\begin{equation}\label{eq:four}
+ C_4=21,\qquad r_4=1/\sqrt{336},\qquad
+ p_4=11/168=1/15-1/840 .
+\end{equation}
+其中 $C_4$ 是 $E_4(W)=\tr(W^2)/16-1$ 在迹为 16 的块正算符上的最大值。球半径 $r_4$ 在迹一 Hermitian 空间中定义，$p_4$ 是保证密度矩阵全可分的最大纯度阈值。
+
+\paragraph*{全方向包含关系。}
+取第四个比特上 Bloch 向量为 $z$ 的纯态，对 $W$ 取该态上的部分矩阵元。所得三比特算符块正。由 Pauli 展开，它的单位项系数和其余 63 个系数均为 $z$ 的仿射函数，分别记作 $1+v\cdot z$ 和 $g+Dz$。其迹为 $8(1+v\cdot z)\ge0$，故 $s=\|v\|\le1$。由正文定理 3 与 Pauli 基的正交性得
+\begin{equation}\label{eq:cond}
+ \|g+Dz\|^2\le7(1+v\cdot z)^2,\qquad \|z\|=1 .
+\end{equation}
+此式也包含条件算符迹为零的情况，此时算符为零。选取标准正交基使 $v=se_3$，若 $s=0$ 则可任选。在 $\pm e_3$ 处取平均得到 $\|g\|^2+\|De_3\|^2\le7(1+s^2)$。对 $i=1,2$，在 $-a e_3\pm\sqrt{1-a^2}\,e_i$ 处对式~\eqref{eq:cond} 取平均，其中 $0\le a<1$，得到
+\[
+ \|g-aDe_3\|^2+(1-a^2)\|De_i\|^2\le7(1-sa)^2 .
+\]
+舍去第一项，若 $s<1$ 则取 $a=s$，若 $s=1$ 则令 $a\uparrow1$，均得 $\|De_i\|^2\le7(1-s^2)$。因此
+\[
+ E_4(W)=s^2+\|g\|^2+\sum_{i=1}^3\|De_i\|^2
+ \le s^2+7(1+s^2)+14(1-s^2)=21-6s^2\le21 .
+\]
+
+\paragraph*{达到上界的见证。}
+使用 Hildebrand 的张量（文献~\cite{H07} 预印本附录 A 式~(4)），记
+\[
+ T_{ijkl}=\delta_{ij}\delta_{kl}-\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk},\qquad
+ H=\sum_{i,j,k,l=1}^3 T_{ijkl}\,\sigma_i\otimes\sigma_j\otimes\sigma_k\otimes\sigma_l .
+\]
+对单位 Bloch 向量 $x,y,z,w$，$H$ 的乘积期望为
+\[
+ (x\cdot y)(z\cdot w)-(x\times y)\cdot(z\times w).
+\]
+这是单位四维向量 $(x\cdot y,x\times y)$ 与 $(z\cdot w,-z\times w)$ 的内积，故 $I_{16}-H$ 块正。构成 $T$ 的三个无符号张量各有范数平方九，任意两个的非零项仅在四个指标全相同时重合，故内积为三。因此 $\|T\|_F^2=27+2(-3+3-3)=21$。由 $\tr H=0$ 及 $\tr(H^2)=16\cdot21=336$ 知，见证 $I_{16}-H$ 达到 $C_4=21$。正文第 II 节的对偶关系给出 $r_4=1/\sqrt{336}$ 以及 $p_4\ge1/16+1/336=11/168$。
+
+\paragraph*{满秩态中的最优性。}
+因 $\|H\|_{\mathrm{op}}\le\sqrt{336}<21$，下列态均为正定态，
+\[
+ \tau_b=(I_{16}+bH)/16,\qquad 1/21<b<1/\sqrt{336}.
+\]
+直接计算可得
+\[
+ \tr[(I_{16}-H)\tau_b]=1-21b<0,\qquad
+ \tr(\tau_b^2)=(1+21b^2)/16 .
+\]
+令 $b\downarrow1/21$，这些非全可分态的纯度从上方逼近 $11/168$，式~\eqref{eq:four} 得证。在这整个区间内纯度均低于 $17/256<1/15$。由文献~\cite{GB02} 推论 3，即使施加任意整体幺正变换，每个二分割下依然可分。正文第 V 节的秩十五反例回答了另一个固定谱问题。
+
+\section*{S3. 四比特双激发向量的补投影}
+
+用 $\ket S$ 表示恰在 $S\subseteq\{1,2,3,4\}$ 上激发的计算基向量。将六个二元组 $ij$ 看作边。取实系数 $c_{ij}=c_{ji}>0$（$i\ne j$），记
+\[
+ u=\sum_{i<j} c_{ij}\ket{ij},\qquad
+ N=\sum_{i<j} c_{ij}^2,\qquad K_u=I_{16}-uu^\dagger/N .
+\]
+记 $C$ 为对角元为零、非对角元为 $c_{ij}$ 的实对称矩阵，令 $Q(x)=x^\top Cx/2$。$K_u$ 全可分是指它可以写成复乘积向量投影的有限非负加权和，等价于 $K_u/15$ 全可分。
+
+\begin{theorem}\label{thm:edges}
+若 $C$ 有一个正特征值和三个负特征值，则
+\normalfont
+\begin{equation}\label{eq:opp}
+ K_u\ \text{全可分}\quad\Longleftrightarrow\quad
+ c_{12}c_{34}=c_{13}c_{24}=c_{14}c_{23}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{必要性。} 设 $K_u=\sum_\nu v_\nu v_\nu^\dagger$，其中权重已吸收到乘积向量中。因 $u^\dagger K_u u=0$，每个 $v=v_\nu$ 均与 $u$ 正交。用 $q,a_i,b_{ij},f$ 表示它的真空、单激发、双激发和全激发振幅。记 $a=(a_i)$。由乘积关系 $a_i a_j=q b_{ij}$（$i\ne j$）得 $a^\top C a=2q u^\dagger v=0$。
+
+设 $h$ 为 $C$ 的正特征值对应的实单位特征向量。选取 $\theta$ 使 $e^{-i\theta}h^\top a$ 为实数，记 $e^{-i\theta}a=x+iy$，其中 $x,y$ 为实向量。于是 $y\perp h$，取实部得 $Q(x)=Q(y)$。由于 $Q$ 在 $h^\perp$ 上负定，
+\[
+ -a^\dagger C a=-4Q(y)\ge0 .
+\]
+$K_u$ 的单激发块是 $I_4$，对上式左侧逐项求和得到 $-\tr C=0$，故每项均有 $y=0$。当 $q\ne0$ 时，$b_{ij}=e^{2i\theta}x_i x_j/q$，两条不相交的边 $ij,kl$ 满足 $b_{ij}\overline{b_{kl}}=x_1x_2x_3x_4/|q|^2$。当 $q=0$ 时，由 $b_{ij}b_{kl}=qf=0$ 知 $b_{ij}\overline{b_{kl}}=0$。所以 $K_u$ 的三组对边矩阵元均相同。各矩阵元为 $-c_{ij}c_{kl}/N$，必要性得证。
+
+\emph{充分性。} 令 $t_1=\sqrt{c_{12}c_{13}/c_{23}}$，对 $j>1$ 取 $t_j=c_{1j}/t_1$，由式~\eqref{eq:opp} 右侧的等式即得 $c_{ij}=t_i t_j$。令 $p_i=t_i^2$，则 $N=\sum_{i<j}p_i p_j$。取 $m=\max\{\min(p_1,p_2),\min(p_3,p_4)\}$，故至少两个 $p_i$ 不超过 $m$，也至少两个 $p_i$ 不小于 $m$。下面用两组乘积向量的外积与一个非负对角余项构造 $NK_u$。所有平均均为等权平均，向量无需归一化。
+
+\emph{对边。} 取乘积向量
+\[
+ v=\frac{\prod_i t_i}{m}
+ \bigotimes_{i=1}^4\left(\ket0+\frac{\epsilon_i z\sqrt m}{t_i}\ket1\right)
+\]
+对满足 $\prod_i\epsilon_i=-1$ 的八组符号及八次单位根 $z$ 独立取平均，平均对象为 $vv^\dagger$。相位平均消去不同激发数间的矩阵元。指标为 $S,S'$ 的矩阵元的符号为对称差 $S\mathbin{\triangle} S'$ 上的符号之积。若对称差既非空集也非全集，在其内外各翻转一个符号即可抵消该项。因此仅对边的非对角元保留下来，值均为 $-\prod_i t_i=-c_{ij}c_{kl}$。在 $S$ 处的对角贡献为
+\begin{equation}\label{eq:cost}
+ d_S=m^{|S|-2}\prod_{i\notin S}p_i .
+\end{equation}
+
+\emph{邻边。} 对 $(1,2,3,4)$ 的每个偶置换 $(i,j,k,l)$，按下标将各因子放在相应站点，取乘积向量
+\[
+ v_{ijkl}(z)=t_i\ket1_i\otimes(t_j\ket0+zt_k\ket1)_j
+ \otimes(\ket0-z\ket1)_k\otimes\ket0_l .
+\]
+它展开为 $c_{ij}\ket i+z(c_{ik}\ket{ij}-c_{ij}\ket{ik})-z^2c_{ik}\ket{ijk}$。同样对 $z$ 取外积的平均，得到 $z$ 的系数向量的外积，另在 $\ket i$ 和 $\ket{ijk}$ 处分别产生对角元 $p_i p_j$ 和 $p_i p_k$。对 12 个置换的平均结果求和。对邻边 $ij,ik$，交换 $j,k$ 的两种次序中恰有一种给出偶置换，故矩阵元 $-c_{ij}c_{ik}$ 只出现一次。每条边处的对角元得到四条邻边的系数平方和，式~\eqref{eq:cost} 再贡献对边的系数平方。于是 $ij$ 处的对角元为 $N-c_{ij}^2$，双激发块构造完毕。
+
+\emph{其余对角元。} 固定 $i$ 后，三个偶置换循环排列其余指标，故第二组在 $\ket i$ 处贡献 $p_i\sum_{j\ne i}p_j$。第一组贡献 $\prod_{j\ne i}p_j/m$，因其余站点中至少一个 $p_j$ 不超过 $m$，此项至多为其余站点中某一对的乘积。对不含 $l$ 的三元组 $S$，固定 $l$ 的三个偶置换循环排列 $S$ 中的指标，贡献 $\sum_{i<j,\,i,j\in S}p_i p_j$。第一组再贡献 $mp_l\le p_l\max_{j\in S}p_j$。两种情况下总和均不超过 $N$。真空与全激发处仅得到 $\prod_i p_i/m^2$ 和 $m^2$，分别利用两个不超过 $m$ 和两个不小于 $m$ 的 $p_i$ 可知二者均不超过 $N$。用相应计算基投影的非负倍数将其余对角元补足至 $N$。由此得到完全由乘积向量的非负加权外积组成的分解。
+\end{proof}
+
+\paragraph*{单参族。}
+取 $c_{12}=t$，其余系数均为一。在超平面 $2x_1+2x_2+x_3+x_4=0$ 上有
+\[
+ 4Q(x)=-(4-t)(x_1+x_2)^2-t(x_1-x_2)^2-(x_3-x_4)^2 .
+\]
+当 $0<t<4$ 时，三个平方项在该超平面上仅在原点同时为零，故 $Q$ 在此超平面上负定。又因它在全一向量上取正值，惯性指数为 $(1,3)$。式~\eqref{eq:opp} 中的三个乘积为 $t,1,1$，故在此区间内 $K_u$ 全可分当且仅当 $t=1$。取 $t=1/2$ 时，$u=w/2$，$N=21/4$，$K_u$ 恰为正文第 V 节的 $K$。此论证不对端点及区间外作出断言。
+
+\section*{形式化命题}
+\begingroup\small\raggedright
+入口为 \texttt{Lean/Verify.lean}。第 S1 节中，\texttt{Q.Noise.guarantee} 证明充分性，\texttt{Q.Noise.attainer} 用 $\rho_u$ 的仿射表达式给出 $1/8\le P\le2/9$ 上的物理取等态，\texttt{Q.Noise.sharp} 给出这一区间内的最小普适比例。第 S2 节的纯度阈值和半径由 \texttt{Q.exact4} 与 \texttt{Q.radius4} 核验。第 S3 节的 \texttt{Rank15.Edges.signature\_criterion} 假定可经实可逆坐标变换将 $Q$ 写成一个平方减去三个平方。由 Sylvester 惯性定律，此假设与文中的特征值条件等价。特例对应 \texttt{Rank15.family\_iff} 与 \texttt{Rank15.half}。上文给出了独立于形式化证明的解析论证。
+\par\endgroup
+
+\makeatletter
+\let\auto@bib@innerbib\@empty
+\makeatother
+\begin{thebibliography}{10}
+\bibitem{VT} G. Vidal and R. Tarrach, Robustness of entanglement, Phys. Rev. A \textbf{59}, 141 (1999).
+\bibitem{H07} R. Hildebrand, Entangled states close to the maximally mixed state, Phys. Rev. A \textbf{75}, 062330 (2007), arXiv:quant-ph/0702040.
+\bibitem{GB02} L. Gurvits and H. Barnum, Largest separable balls around the maximally mixed bipartite quantum state, Phys. Rev. A \textbf{66}, 062311 (2002), arXiv:quant-ph/0204159.
+\end{thebibliography}
+\end{document}

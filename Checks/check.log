@@ -1,0 +1,9 @@
+mask 0001, 25 packets, all 256 entries exact
+mask 0010, 25 packets, all 256 entries exact
+mask 0011, 22 packets, all 256 entries exact
+mask 0100, 25 packets, all 256 entries exact
+mask 0101, 25 packets, all 256 entries exact
+mask 0110, 25 packets, all 256 entries exact
+mask 0111, 25 packets, all 256 entries exact
+Linear witness pairing at epsilon=10^-8: -593333193/140000000000
+Exact checks of the three- and four-qubit constants passed.

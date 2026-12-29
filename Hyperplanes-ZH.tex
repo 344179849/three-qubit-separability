@@ -1,0 +1,378 @@
+\documentclass[aps,pra,onecolumn,notitlepage,12pt,tightenlines,nobibnotes,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{amsthm}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{\setCJKsansfont{FandolHei-Regular.otf}}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\rket}[1]{|#1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\begin{document}
+
+\title{量子比特超平面投影的全可分性与三比特最优纯度阈值}
+% Author information left blank.
+\begin{abstract}
+我们证明，纯度不超过 $1/7$ 的三比特态均绝对全可分，且这一阈值最优。特别地，对三比特空间上的任意秩七正交投影 $P$，$P/7$ 在任意整体幺正变换后仍全可分。我们沿两个奇异方向分别平移 Bloch 球中的弦，证明三比特块正算符的 Frobenius 范数不超过其迹。四比特的最优纯度阈值为 $11/168$，低于超平面态的纯度 $1/15$。我们构造出一个在每种二分割下都可分、却不全可分的归一化超平面投影。这一构造适用于任意四比特及以上系统。经扰动，还可得到与全可分态同谱的满秩反例。因此，对 $n\ge2$，每个 $n$ 比特超平面上的最大混合态都全可分，当且仅当 $n=2$ 或 $3$。
+\end{abstract}
+\maketitle
+\section{从固定谱到纯度球}
+
+设 $\mathcal H=(\mathbb C^2)^{\otimes3}$。对任意单位向量 $\psi$，取其正交补上的归一化投影
+\begin{equation}\label{eq:orbit}
+ R_\psi=(I_8-|\psi\rangle\langle\psi|)/7 .
+\end{equation}
+能否总把 $R_\psi$ 写成若干纯乘积态 $u\otimes v\otimes w$ 的投影的凸组合，其中三个局部向量都是单位向量？Song 与 Chen 在文献~\cite{SC25} 期刊版第 VI、VII 节提出了这个问题。Zhao 对文献~\cite{Z26} 式~(130) 中等价的三因子分解问题给出了部分结果。这些态具有相同的谱，且 $U R_\psi U^\dagger=R_{U\psi}$。若对所有 $\psi$ 的回答均为肯定，就得到绝对全可分性，即任意整体幺正变换之后仍全可分。
+
+所有 $R_\psi$ 的纯度均为 $1/7$。在这一纯度下，Gurvits 与 Barnum 的二体判据（文献~\cite{GB02} 推论 3）保证每种二分割下的可分性。三个分割可以各用不同的分解。全可分性则要求存在同一个分解，其中每一项都是三个单比特态的乘积。
+
+以 $I_8/8$ 为中心的球，半径多大时仍能保证球内的态全可分？继 Gurvits 与 Barnum 的工作~\cite{GB03,GB05} 之后，Hildebrand 给出了迹一超平面内最大全可分球的 Hilbert--Schmidt 半径下界 $1/\sqrt{68}$ 和上界 $1/\sqrt{56}$（文献~\cite{H06} 定理 3.17 和文献~\cite{H07} 推论 3.8、3.9，均按预印本编号）。文献~\cite{GB05} 命题 7 和文献~\cite{H06} 定理 3.17 给出的以 $I_8$ 为中心的球半径平方分别为 $4/5$ 和 $16/19$。由 $\min_{\lambda>0}\|\lambda\rho-I_8\|_F^2=8-1/\operatorname{Tr}(\rho^2)$，换算到迹一超平面后，半径分别为 $1/\sqrt{72}$ 和 $1/\sqrt{68}$。
+
+由 $\|\rho-I_8/8\|_F^2=\operatorname{Tr}(\rho^2)-1/8$，所有 $R_\psi$ 都位于半径为 $1/\sqrt{56}$ 的球面上。我们证明，这一半径下的整个闭球都包含在全可分态集合中。
+
+\begin{theorem}\label{thm:main}
+在 $\mathcal H$ 上，每个满足 $\operatorname{Tr}(\rho^2)\le1/7$ 的迹一 Hermitian 矩阵都是绝对全可分态。其中的奇异矩阵恰为全体 $R_\psi$。以 $I_8/8$ 为中心的最大全可分 Hilbert--Schmidt 闭球半径为 $1/\sqrt{56}$。即使只考虑正定态，普适纯度阈值也不能提高。
+\end{theorem}
+
+满秩例子可以说明球结论多覆盖了哪些态。所有 $R_\psi$ 的凸组合都满足 $\rho\le I_8/7$。谱为 $(1/4,3/28,\ldots,3/28)$、含七个 $3/28$ 的态也有纯度 $1/7$，却违反这一算符上界。
+
+设 $n\ge2$，$D=2^n$。对单位向量 $\psi$，记 $R_{n,\psi}=(I_D-|\psi\rangle\langle\psi|)/(D-1)$。所有这些态的纯度均为 $1/(D-1)$，故沿任意二分割均可分~\cite{GB02}。三比特结果引出下一问，共同的乘积分解从多少个比特开始不再有普遍保证？
+
+\begin{theorem}\label{thm:cutoff}
+对 $n\ge2$，以下三个命题等价。
+\begin{enumerate}
+\item 对每个单位向量 $\psi$，$R_{n,\psi}$ 都全可分。
+\item 每个纯度不超过 $1/(D-1)$ 的 $n$ 比特态都全可分。
+\item $n\le3$。
+\end{enumerate}
+\end{theorem}
+当 $n\ge4$ 时，仍有一些超平面符合要求。例如删去一个计算基向量，剩下的就是乘积基态的混合。因此，反例必须区分具有完全相同谱的态。第~\ref{sec:cutoff} 节给出这样的构造。
+
+\section{块正算符需要控制什么量}
+从本节至第 IV 节取 $m=3$、$d=8$。用 $r_3$ 表示定理~\ref{thm:main} 中的半径，$p_3$ 表示对密度矩阵普遍保证全可分的最大纯度阈值。
+
+设 $W$ 为 Hermitian 算符。若对所有 $\phi=u_1\otimes\cdots\otimes u_m$，其中 $u_j\in\mathbb C^2$，均有 $\langle\phi|W|\phi\rangle\ge0$，则称 $W$ 块正。这样的 $W$ 可以有负特征值。在任一标准正交乘积基上求和可知其迹非负。若迹为零，由于每个单位乘积向量均可扩充为这样的基，所有乘积期望都为零。局部秩一投影在实数域上线性张成 Hermitian 矩阵空间，故其张量积可区分任意两个 Hermitian 算符，从而 $W=0$。
+
+因此可将非零的 $W$ 归一化至迹 $d$。块正锥的这个截面是紧的。事实上，它是闭集，且所有单位乘积期望均落在 $[0,d]$ 内。由上述张成性质，每个坐标都有界。在该截面上定义
+\begin{equation}\label{eq:energy}
+E_m(W)=\frac{\operatorname{Tr}(W^2)}{d}-1,\qquad
+C_m=\max_W E_m(W)
+\end{equation}
+迹一 Hermitian 算符 $\rho$ 全可分，当且仅当对所有这样的 $W$ 都有 $\operatorname{Tr}(W\rho)\ge0$。事实上，纯乘积投影的凸包是紧凸集，可以将它与任意外部点严格分离。从表示分离泛函的矩阵中减去该泛函在凸包上的最小值乘以单位矩阵，就得到一个在该外部点具有负期望的块正算符。
+
+写成 $\rho=I_d/d+\Delta$，则
+\[
+\operatorname{Tr}(W\rho)=1+\operatorname{Tr}[(W-I_d)\Delta],
+\qquad
+\|W-I_d\|_F^2=d E_m(W).
+\]
+固定 $\|\Delta\|_F$ 时，最小期望为 $1-\|W-I_d\|_F\|\Delta\|_F$。若 $W\ne I_d$，取 $\Delta$ 与无迹矩阵 $W-I_d$ 方向相反即可取到该值。任意纯态投影的 $d$ 倍均给出 $C_m\ge d-1$，于是
+\begin{equation}\label{eq:radius}
+r_m=(dC_m)^{-1/2},\qquad
+p_m\ge 1/d+r_m^2,
+\end{equation}
+其中使用了 $\operatorname{Tr}(\rho^2)=1/d+\|\Delta\|_F^2$。
+
+单看固定谱，对 $R_\psi$ 的见证检验只要求对所有 $\psi$ 有 $\langle\psi|W|\psi\rangle\le\operatorname{Tr}W$，即 $\lambda_{\max}(W)\le\operatorname{Tr}W$。若能将最大特征值换为 Frobenius 范数，就能在式~\eqref{eq:radius} 中控制每个无迹方向。下面证明这个更强的估计。
+
+\section{三比特不等式}
+
+\begin{theorem}\label{thm:three}
+对 $(\mathbb C^2)^{\otimes 3}$ 上任一块正 Hermitian 算符，均有
+\begin{equation}\label{eq:trace}
+\|W\|_F\le\operatorname{Tr}W.
+\end{equation}
+任意秩一正交投影的正数倍都取等号。特别地，$C_3=7$。
+\end{theorem}
+
+\subsection{Pauli 坐标}
+
+令 $\sigma_0=I_2$，以 $\sigma_1,\sigma_2,\sigma_3$ 表示 Pauli 矩阵。$m$ 重张量积 $S_\alpha=\bigotimes_{j=1}^m\sigma_{\alpha_j}$ 两两正交，Frobenius 范数平方为 $d$。对迹为 $d$ 的 Hermitian 算符 $W$，展开系数 $\operatorname{Tr}(WS_\alpha)/d$ 均为实数，单位项系数为一，$E_m$ 恰为其余系数的平方和。每个迹一的单比特 Hermitian 算符均可写成 $(I_2+x\cdot\sigma)/2$，其中 $x\in\mathbb R^3$。由 $(x\cdot\sigma)^2=\|x\|^2 I_2$，它是投影当且仅当 $x\in S^2$。因此，$m=3$ 且 $\operatorname{Tr}W=8$ 时，乘积期望可写为
+\begin{equation}\label{eq:form}
+\begin{aligned}
+f(x,y,z)={}&1+v\cdot z+(a+Yz)\cdot x\\
+&+(b+Zz)\cdot y+x^\top[X+P(z)]y\ge0
+\end{aligned}
+\end{equation}
+对所有 $x,y,z\in S^2$ 成立。其中 $a,b,v$ 为三维实向量，$X,Y,Z$ 为 $3\times3$ 实矩阵，$P$ 是从 $\mathbb R^3$ 到这类矩阵空间的线性映射。令
+\[
+s=\|v\|,\qquad g=(a,b,X),\qquad Dz=(Yz,Zz,P(z)).
+\]
+直和取欧氏范数，矩阵取 Frobenius 范数。对 $x,y$ 独立变号并取平均，得到 $1+v\cdot z\ge0$，故 $s\le1$。对任意标准正交基 $(z_i)_{i=1}^3$，有
+\begin{equation}\label{eq:sum}
+E_3(W)=s^2+\|g\|^2+\sum_{i=1}^3\|Dz_i\|^2.
+\end{equation}
+
+文献~\cite{H06} 命题 3.10 证明了 $s^2+\|X\|_F^2+\sum_i\|P(z_i)\|_F^2$ 不超过七。式~\eqref{eq:sum} 还包含 $a,b,Y,Z$ 的范数平方。我们首先在估计两个条件形式之差时保留 $Y$ 和 $Z$ 的贡献。
+
+\subsection{一对条件形式}
+
+\begin{lemma}\label{lem:pair}
+设对两个符号 $\eta=\pm1$ 以及所有 $x,y\in S^2$，均有
+\[
+\begin{aligned}
+F_\eta(x,y)={}&p+\eta r+(a+\eta q)\cdot x\\
+&+(b+\eta h)\cdot y+x^\top(X+\eta Q)y\ge0,
+\end{aligned}
+\]
+其中各量均为相应维数的实数、实向量或实矩阵。若 $Q$ 奇异，则
+\begin{equation}\label{eq:pair}
+\|Q\|_F^2+\|q\|^2+\|h\|^2\le2p^2+r^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+固定 $y\in S^2$。对 $x$ 极小化 $F_\eta(x,\epsilon y)$，得到
+\[
+\|a+\eta q+\epsilon Xy+\eta\epsilon Qy\|
+\le p+\eta r+\epsilon(b+\eta h)\cdot y.
+\]
+右侧非负。平方后对独立符号 $\eta,\epsilon$ 取平均，得到
+\begin{equation}\label{eq:large}
+\begin{aligned}
+&\|a\|^2+\|q\|^2+\|Xy\|^2+\|Qy\|^2\\
+&\hspace{1em}\le p^2+r^2+(b\cdot y)^2+(h\cdot y)^2.
+\end{aligned}
+\end{equation}
+先平均再平方可以得到互补的估计。$F_+(x,y)$ 和 $F_-(-x,y)$ 的平均值是 $p+b\cdot y+x\cdot(q+Qy)\ge0$。对 $x$ 求极小值，平方后再对 $y$ 和 $-y$ 取平均，得到
+\begin{equation}\label{eq:small}
+\|q\|^2+\|Qy\|^2\le p^2+(b\cdot y)^2.
+\end{equation}
+
+取单位向量 $y_0\in\ker Q$。在它的正交补平面中，存在垂直于 $h$ 的单位向量 $y_1$。用 $y_2$ 补成标准正交基。在 $y_1$ 上运用式~\eqref{eq:large}，在 $y_2$ 上运用式~\eqref{eq:small}。由 $Qy_0=0$，两式相加并舍去 $\|Xy_1\|^2$ 得
+\[
+\|Q\|_F^2+2\|q\|^2+\|a\|^2\le 2p^2+r^2+\|b\|^2.
+\]
+交换 $x,y$ 会使 $X,Q$ 转置，同时互换 $a,b$ 以及 $q,h$。对 $\ker Q^\top$ 作同样的论证，得到
+\[
+\|Q\|_F^2+2\|h\|^2+\|b\|^2\le 2p^2+r^2+\|a\|^2.
+\]
+两式取平均即证引理，包括 $Q=0$ 的情形。整个论证都无需除以条件常数 $p\pm r$。
+\end{proof}
+
+\subsection{逐方向选择弦}
+
+固定满足 $\det P(z)=0$ 的 $z\in S^2$，记 $r=v\cdot z$，$v_\perp=v-rz$。在直径两端 $\pm z$ 应用引理~\ref{lem:pair}，得到 $\|Dz\|^2\le2+r^2$。这个上界与 $v_\perp$ 无关，而式~\eqref{eq:sum} 中的 $s^2$ 仍含有 $\|v_\perp\|^2$。要利用这个垂直分量，可以沿垂直于 $z$ 的方向移动弦的中点。引理的上界中没有两式的共有系数 $a,b,X$，因此每个方向都可以独立选取弦的中点。
+
+对 $t\perp z$ 且 $\|t\|<1$，令 $\lambda=\sqrt{1-\|t\|^2}$。将弦的两个端点 $t\pm\lambda z$ 代入式~\eqref{eq:form}，所得两式的常数为 $1+v\cdot t\pm\lambda r$，其余系数为 $g+Dt\pm\lambda Dz$。矩阵差的一半 $\lambda P(z)$ 仍奇异。由引理~\ref{lem:pair} 得
+\begin{equation}\label{eq:chord}
+\lambda^2\|Dz\|^2\le2(1+v\cdot t)^2+\lambda^2 r^2.
+\end{equation}
+为使 $(1+v\cdot t)/\lambda$ 尽量小，注意到两个单位向量 $(t,\lambda)$ 和 $(-v_\perp,\sqrt{1-\|v_\perp\|^2})$ 的内积不超过一，故 $1+v\cdot t\ge\lambda\sqrt{1-\|v_\perp\|^2}$。当 $\|v_\perp\|<1$ 时，取 $t=-v_\perp$ 即达等号。此时 $1+v\cdot t=\lambda^2=1-s^2+r^2>0$，从而
+\begin{equation}\label{eq:slope}
+\|Dz\|^2\le 2-2s^2+3(v\cdot z)^2.
+\end{equation}
+若 $\|v_\perp\|=1$，则 $s=1$ 且 $r=0$。对 $0<\alpha<1$ 取 $t=-\alpha v_\perp$，得到 $\|Dz\|^2\le 2(1-\alpha)/(1+\alpha)$。令 $\alpha\uparrow1$，式~\eqref{eq:slope} 在此情形下也成立。
+
+\subsection{三个方向求和}
+
+\begin{proof}[定理~\ref{thm:three} 的证明]
+沿用文献~\cite{H06} 引理 3.6 的思路，连续奇函数 $z\mapsto\det P(z)$ 在每个大圆上都有零点。先选一个零点 $z_1$，再在垂直于 $z_1$ 的大圆上选第二个零点 $z_2$。行列式在该圆上恒为零时也可如此选择。用 $z_3$ 补成标准正交基。记 $\nu_i=v\cdot z_i$，则 $\sum_i\nu_i^2=s^2$。
+
+剩下的方向需要一个双比特估计。若对所有单位向量 $x,y$ 都有 $p+u\cdot x+w\cdot y+x^\top My\ge0$，则 $\|w+M^\top x\|\le p+u\cdot x$。平方后对每条坐标轴的两个相反方向取平均，再对各轴求和，得到
+\[
+3\|w\|^2+\|M\|_F^2\le3p^2+\|u\|^2.
+\]
+与交换两站所得的不等式取平均，得到 $\|u\|^2+\|w\|^2+\|M\|_F^2\le3p^2$。对 $\pm z_3$ 应用该式并取平均，得
+\[
+\|g\|^2+\|Dz_3\|^2\le3+3\nu_3^2.
+\]
+若前两个方向都取直径，则式~\eqref{eq:sum} 给出的上界为
+\[
+s^2+(2+\nu_1^2)+(2+\nu_2^2)+3+3\nu_3^2=7+2(s^2+\nu_3^2).
+\]
+对 $i=1,2$，分别取中点为 $t_i=-v+\nu_i z_i$ 的弦（退化时取极限）。由式~\eqref{eq:slope}，$\|Dz_i\|^2$ 的上界各降低 $2(s^2-\nu_i^2)$。两项之和恰好抵消全部余项，得到
+\[
+E_3(W)\le 7+2(s^2+\nu_3^2)-2\sum_{i=1}^2(s^2-\nu_i^2)=7.
+\]
+于是迹为八时 $\operatorname{Tr}(W^2)\le64$。重新缩放即得式~\eqref{eq:trace}。秩一投影的幂等性保证了等号成立。
+\end{proof}
+
+\section{秩七轨道与阈值最优性}
+\begin{proof}[定理~\ref{thm:main} 的证明]
+先直接检验原猜想。由定理~\ref{thm:three}，
+\[
+ 7\operatorname{Tr}(WR_\psi)=\operatorname{Tr}W-\langle\psi|W|\psi\rangle
+ \ge\operatorname{Tr}W-\|W\|_F\ge0 .
+\]
+对整个球，式~\eqref{eq:radius} 与 $C_3=7$ 给出 $r_3=1/\sqrt{56}$ 及 $p_3\ge1/7$。整体幺正共轭保持纯度，故得到绝对全可分性。
+
+固定谱在这个球中具有确切的几何意义。对任一单位向量 $\psi$ 和任一迹一 Hermitian 矩阵 $\rho$，展开平方得
+\begin{equation}\label{eq:contact}
+ \|\rho-R_\psi\|_F^2=\operatorname{Tr}(\rho^2)-\tfrac17+
+ \tfrac27\langle\psi|\rho|\psi\rangle .
+\end{equation}
+若 $\rho$ 奇异，在其核中取单位向量 $\psi$。在球内，右侧非正，迫使 $\rho=R_\psi$。反之，$R_\psi\psi=0$ 且 $\operatorname{Tr}(R_\psi^2)=1/7$。所以这个球与物理态空间边界的全部接触点恰好组成一个幺正轨道。
+
+为说明物理态中提高阈值的障碍，考虑
+\[
+B=(|\Phi^+\rangle\langle\Phi^+|\otimes |0\rangle\langle0|)^{\Gamma_1},
+\qquad
+|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2,
+\]
+其中 $\Gamma_1$ 表示对第一个量子比特在计算基下作部分转置。它在乘积期望中相当于将第一个向量取复共轭，故 $B$ 块正。前两个比特上的因子为交换算符的一半，因而 $\operatorname{Tr}B=\operatorname{Tr}(B^2)=1$，最大特征值为 $1/2$。对 $1<t<2$，考虑以下正定态及其见证期望
+\[
+\rho_t=\frac{I_8-tB}{8-t}>0,\qquad
+\operatorname{Tr}(B\rho_t)=\frac{1-t}{8-t}<0
+\]
+因此这些态不全可分。其纯度比 $1/7$ 高出 $(t-1)(6t+8)/[7(8-t)^2]$，该差值在 $t\downarrow1$ 时趋于零。这就证明了阈值最优。文献~\cite{BR04} 研究了逼近二体可分边界的相关序列。
+
+\end{proof}
+
+纯度固定为 $P$ 时，为使三比特态全可分，最多需要掺入多大比例的白噪声？对每个这样的 $\rho$，先求使 $(1-q)\rho+qI_8/8$ 全可分的最小 $q\in[0,1]$，再对所有这些态取最大值，记作 $Q_3(P)$。相应的噪声与信号之比 $q/(1-q)$ 即随机鲁棒性~\cite{VT}。同一见证 $B$ 给出精确结果（见补充材料第 S1 节）
+\[
+ Q_3(P)=
+ \begin{cases}
+ 0,&1/8\le P\le1/7,\\[2pt]
+ 1-1/\sqrt{56P-7},&1/7<P\le2/9.
+ \end{cases}
+\]
+
+\section{超平面性质从何处失效}\label{sec:cutoff}
+定理~\ref{thm:main} 解决了定理~\ref{thm:cutoff} 的三比特情形，二比特情形直接由二体可分球定理~\cite{GB02} 得到。由纯度计算可知条件 2 蕴含条件 1。只需证明每个 $n\ge4$ 都有违反条件 1 的例子。
+
+四比特的普适纯度阈值已低于超平面态的纯度。沿用第 II 节记号，有
+\[
+ p_4=\frac{11}{168},\qquad r_4=\frac1{\sqrt{336}},\qquad
+ \frac1{15}-p_4=\frac1{840}.
+\]
+补充材料第 S2 节证明，直至 Hildebrand 给出的半径上界~\cite{H07}，所有方向都保证全可分，并给出从球外逼近球面的正定反例。这些态没有所需的秩十五谱。下面构造一个具体的超平面，回答文献~\cite{Z26} 第 6 节提出的四方推广问题。
+
+用 $\ket{S}$ 表示恰在集合 $S\subseteq\{1,2,3,4\}$ 中的站点取 $1$ 的计算基向量，如 $\ket{12}=\ket{1100}$。记
+\[
+ w=\ket{12}+2(\ket{13}+\ket{14}+\ket{23}+\ket{24}+\ket{34}),\quad
+ \psi=w/\sqrt{21},\qquad K=I_{16}-ww^\dagger/21 .
+\]
+\begin{lemma}$K$ 及归一化态 $K/15$ 均非全可分。\end{lemma}
+
+\begin{proof} 假设 $K=\sum_\nu v_\nu v_\nu^\dagger$，各 $v_\nu$ 是任意复乘积向量，非负权重已吸收到向量中。这是全可分的标准有限和定义。若采用闭凸包定义，有限维下归一化纯乘积投影集紧，由 Carathéodory 定理得到同样的有限表示。
+由 $w^\dagger K w=0$ 知每一项均满足 $w^\dagger v_\nu=0$。
+
+对其中一项 $v$，用 $q,a_i,b_{ij},f$ 分别表示真空、单激发、双激发和全激发振幅。乘积结构给出
+\[
+ a_i a_j=q b_{ij}\ (i\ne j),\qquad b_{12}b_{34}=b_{13}b_{24}=b_{14}b_{23}=qf .
+\]
+设 $a=(a_i)$，$s=\sum_i a_i$，$M=I_4+(E_{12}+E_{21})/2$，其中 $E_{ij}$ 是矩阵单位。直接展开得到
+\[
+ s^2-a^\top M a=q\, w^\dagger v=0,\qquad
+ L(v)=a^\dagger M a-|s|^2\ge 0 .
+\]
+事实上，选相位使 $e^{-i\theta}s$ 为实数，写 $e^{-i\theta}a=x+iy$，则
+$L(v)=2y^\top M y\ge\|y\|^2$，因为 $M$ 的最小特征值为 $1/2$。即使 $s=0$ 也成立。
+另一方面，$K$ 的单激发块是 $I_4$，故
+$\sum_\nu L(v_\nu)=\tr M-4=0$。于是所有项均有 $y=0$。
+
+若 $q\ne0$，则 $b_{ij}=e^{2i\theta}x_i x_j/q$。若 $q=0$，则每一对互补的双激发振幅中至少一个为零。两种情形都给出
+$b_{12}\overline{b_{34}}=b_{24}\overline{b_{13}}$。求和后却有
+\[
+ \boxed{\quad K_{12,34}=-2/21\ne -4/21=K_{24,13}.\quad}
+\]
+这与假设矛盾。\end{proof}
+
+对 $n=4+k$，取 $\phi=\psi\otimes\ket{0}^{\otimes k}$。若 $R_{n,\phi}$ 全可分，将最后 $k$ 个站点分别投影到 $\ket{0}$ 后，余下四比特算符仍为正的乘积项之和。所得算符恰为 $K/(D-1)$，与引理矛盾。定理~\ref{thm:cutoff} 得证。
+
+\subsection{改变一个双激发振幅}
+设 $u_t=\sum_{i<j}c_{ij}\ket{ij}$，其中 $c_{12}=t$，其余五个系数均为一。当 $0<t<4$ 时，
+\[
+ I_{16}-\frac{u_tu_t^\dagger}{t^2+5}\ \text{全可分}
+ \quad\Longleftrightarrow\quad t=1 .
+\]
+当 $t=1/2$ 时，$u_{1/2}=w/2$，故补投影就是 $K$。在此区间内，只有 $t=1$ 对应的对称 Dicke 态给出全可分的补投影。补充材料第 S3 节在惯性指数假设下给出一般正系数判据，并由此证明上述等价关系。
+
+\subsection{满秩时同谱态仍有差别}
+把原本为零的特征值抬高。定义
+\begin{equation}\label{eq:soft}
+ T_\epsilon(u)=\frac{I_D-(1-\epsilon)|u\rangle\langle u|}{D-1+\epsilon}.
+\end{equation}
+当 $0<\epsilon\le10^{-8}$ 且 $n\ge4$ 时，$T_\epsilon(\phi)$ 非全可分，而 $T_\epsilon(\ket{0}^{\otimes n})$ 在乘积基上对角，因而全可分。两个正定态具有相同的谱，且
+\[
+ \operatorname{Tr}(T_\epsilon^2)=\frac{D-1+\epsilon^2}{(D-1+\epsilon)^2}
+ < \frac1{D-1}.
+\]
+故二者在每种二分割下都可分。对前一个态沿用上述局部投影，得到 $(1-\epsilon)K+\epsilon I_{16}$ 的正数倍。附录~\ref{app:w} 中的见证与括号内算符的配对为
+\[
+ -(1-\epsilon)\frac{53}{2100}+\epsilon\frac{84000003}{40}<0 .
+\]
+这给出与比特数无关的充分区间，未断言其端点最优。
+
+\section*{结论}
+三比特的最优纯度阈值 $1/7$ 恰好等于归一化超平面投影的纯度。四比特时，虽然 $11/168<1/15$，仅凭这一差距仍无法判定具有超平面谱的态是否都全可分。具体的反例 $K/15$ 给出了否定答案。它在每种二分割下都有可分分解，却没有任何四因子乘积分解。
+
+\section*{形式化证明文件}
+\begingroup\raggedright
+随附 Lean 4 工程~\cite{Lean} 包含范数界（\texttt{Q.frobenius3}）、绝对全可分性（\texttt{Q.ball3}、\texttt{Q.song\_chen}）、最优阈值（\texttt{Q.exact3}、\texttt{Q.radius3}）及凸包严格包含关系（\texttt{Q.orbit7\_strict}）。增补文件 \texttt{Contact7.lean} 证明式~\eqref{eq:contact} 与球内奇异矩阵的刻画（\texttt{Q.orbit7\_is\_singular\_ball}）。
+
+文件 \texttt{Cutoff.lean} 连接两套证明。\texttt{OrbitThreshold.cutoff} 在统一的凸包定义下证明 $n\ge2$ 时的超平面全称判定。\texttt{OrbitThreshold.robust} 核验了式~\eqref{eq:soft} 中扩展反例的非全可分性。$\epsilon$ 表示特征值之比，与白噪声混合比例有别。
+
+\par\endgroup
+\section*{人工智能使用披露}
+OpenAI ChatGPT 和 Codex 参与了数学推导、文献检索、Lean 证明、验证脚本编写、撰稿和翻译。
+
+\renewcommand{\appendixname}{附录}
+\appendix
+\section{有理系数的块正算符}\label{app:w}
+沿用第 V 节记号。给任意向量 $v$ 记 $r=w^\dagger v$，$B^2=\sum_{i<j}|b_{ij}|^2$，$B\ge0$，并定义
+\[
+ d(v)=\re(b_{12}\overline{b_{34}}-b_{24}\overline{b_{13}}).
+\]
+以下二次型唯一确定实对称算符 $W$。它可以直接用于检验原问题的谱不等式。
+\[
+ \boxed{v^\dagger Wv=100000|r|^2+100L(v)-d(v)
+        +\frac{|q|^2}{40}+\frac{B^2}{200}+\frac{|f|^2}{50}.}
+\]
+\begin{lemma}$W$ 对所有复乘积向量块正，且
+$\tr(WK)=-53/2100$。特别地 $\lambda_{\max}(W)>\tr W$。
+
+\end{lemma}
+\begin{proof}现取任意乘积向量，不再假定 $r=0$。沿用第 V 节的相位选择。对
+$s^2-a^\top M a=qr$ 取旋转后的实部可得
+\[
+ F=L(v)+|qr|\ge 2y^\top M y\ge\|y\|^2 .
+\]
+由互补振幅的乘积关系有 $|d|\le 2|qf|$。当 $q\ne0$ 时还可估计
+\[
+ |q|^2 |d|=2|\im(a_1\overline a_4)\im(a_2\overline a_3)|
+ \le \sqrt{(|a_1|^2+|a_4|^2)(|a_2|^2+|a_3|^2)}\,\|y\|^2
+ \le |q| B F .
+\]
+第一步不等式在两对指标上分别对 $y_i x_j-x_i y_j$ 使用柯西不等式，再用
+$2\|(y_1,y_4)\|\|(y_2,y_3)\|\le\|y\|^2$。最后一步将根号内四项改写成 $|q b_{ij}|^2$。
+
+若 $|q|> B/100$，上式给出 $|d|\le100F$。否则
+$|d|\le B|f|/50\le B^2/200+|f|^2/50$。合并两种情形，再用
+$100|qr|\le |q|^2/40+100000|r|^2$ 即得块正性。对 $K$ 取迹，$r$ 项与 $L$ 项均为零，双激发块迹为 $5$，故
+\[
+ \tr(WK)=\frac1{40}+\frac5{200}+\frac1{50}-\frac2{21}
+ =-\frac{53}{2100},\qquad \tr W=\frac{84000003}{40}.
+\]
+由 $\ip{\psi|W|\psi}=\tr W-\tr(WK)$ 得到严格谱不等式。\end{proof}
+
+\makeatletter
+\let\auto@bib@innerbib\@empty
+\makeatother
+\begin{thebibliography}{10}
+\bibitem{SC25} Z. Song and L. Chen, Extreme points of sets of absolutely separable and positive partial transpose states, Phys. Rev. A \textbf{112}, 022409 (2025), doi:10.1103/7pnp-qgrq.
+\bibitem{Z26} M. Y. Zhao, A conjecture on the absolute separability of eight by eight positive semi-definite matrices, Trans. Comput. Sci. Intell. Syst. Res. \textbf{13}, 9 (2026), doi:10.62051/tdrp2f37.
+\bibitem{GB02} L. Gurvits and H. Barnum, Largest separable balls around the maximally mixed bipartite quantum state, Phys. Rev. A \textbf{66}, 062311 (2002), arXiv:quant-ph/0204159.
+\bibitem{GB03} L. Gurvits and H. Barnum, Separable balls around the maximally mixed multipartite quantum states, Phys. Rev. A \textbf{68}, 042312 (2003).
+\bibitem{GB05} L. Gurvits and H. Barnum, Better bound on the exponent of the radius of the multipartite separable ball, Phys. Rev. A \textbf{72}, 032322 (2005), arXiv:quant-ph/0409095.
+\bibitem{H06} R. Hildebrand, Separable balls around the maximally mixed state for a 3-qubit system, arXiv:quant-ph/0601201 (2006).
+\bibitem{H07} R. Hildebrand, Entangled states close to the maximally mixed state, Phys. Rev. A \textbf{75}, 062330 (2007), arXiv:quant-ph/0702040.
+\bibitem{BR04} S. Bandyopadhyay and V. Roychowdhury, Maximally disordered distillable quantum states, Phys. Rev. A \textbf{69}, 040302(R) (2004).
+\bibitem{VT} G. Vidal and R. Tarrach, Robustness of entanglement, Phys. Rev. A \textbf{59}, 141 (1999).
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \textit{Automated Deduction---CADE 28}, edited by A. Platzer and G. Sutcliffe, Lecture Notes in Computer Science Vol.~12699 (Springer, Cham, 2021), pp.~625--635.
+\end{thebibliography}
+\end{document}
