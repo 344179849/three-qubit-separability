@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the archived proof sources and check outputs.
+* -text
+*.pdf binary
